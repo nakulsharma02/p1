@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  imageUrl    String?
+  liveUrl     String?
+  githubUrl   String?
+  tags        String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model SiteSettings {
+  id           Int     @id @default(autoincrement())
+  name         String  @default("Nakul Sharma")
+  title        String  @default("API Developer | Aspiring AI Engineer")
+  about        String  @default("I am a B.Tech CSE (AI) 3rd year student at ABESIT, AKTU. I specialize in Python, backend development, and data science libraries.")
+  email        String  @default("nakulsharmavats123@gmail.com")
+  githubUrl    String  @default("https://github.com/nakulsharma02")
+  linkedinUrl  String  @default("https://www.linkedin.com/in/nakul-sharma-782576356")
+  discordUrl   String  @default("https://discord.com/users/1350863068510556243")
+  twitterUrl   String  @default("")
+  resumeUrl    String  @default("")
+  profileImage String  @default("")
+  skills       String  @default("Python,Backend Development,FastAPI,NumPy,Pandas,Matplotlib,Scikit-learn,SQL,Django")
+}
